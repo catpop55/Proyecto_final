@@ -1,12 +1,3 @@
-<?php
-$apartat = "";
-if (isset($_GET['apartat'])) {
-    $apartat = $_GET['apartat'];
-} else {
-    $apartat = "inici";
-}
-?>
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -17,16 +8,20 @@ if (isset($_GET['apartat'])) {
 </head>
 <body>
     <div id="wrapper">
-        <header>
+
+        <header id="contenedor-cap"> 
             <?php include './include/partials/cap.partial.php'; ?>
         </header>
-        <nav>
+
+        <nav id="contenedor-menu">
             <?php include './include/partials/menu.partial.php'; ?>
         </nav>
-        <main>
+
+        <main id="principal">
             <?php include './include/partials/principal.partial.php'; ?>
         </main>
-        <footer>
+
+        <footer id="contenedor-peu">
             <?php include './include/partials/peu.partial.php'; ?>
         </footer>
     </div>

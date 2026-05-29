@@ -63,42 +63,42 @@
 
             <div>
                 <span>Nom: </span>
-                <span><?php echo $nom; ?></span>
+                <span class="<?php echo ($nom === 'Valor Buit') ? 'especial' : ''; ?>"><?php echo $nom; ?></span>
             </div>
 
             <div>
                 <span>Cognoms: </span>
-                <span><?php echo $cognom; ?></span>
+                <span class="<?php echo ($cognom === 'Valor Buit') ? 'especial' : ''; ?>"><?php echo $cognom; ?></span>
             </div>
             
             <div>
                <span>Adreça: </span>
-                <span><?php echo $adreca; ?></span> 
+                <span class="<?php echo ($adreca === 'Valor Buit') ? 'especial' : ''; ?>"><?php echo $adreca; ?></span> 
             </div>
 
             <div>
                <span>Correu electrònic: </span>
-                <span><?php echo $correu; ?></span> 
+                <span class="<?php echo ($correu === 'Valor Buit') ? 'especial' : ''; ?>"><?php echo $correu; ?></span> 
             </div>
             
             <div>
                <span>Contrasenya: </span>
-                <span><?php echo $password; ?></span> 
+                <span class="<?php echo ($password === 'Valor Buit') ? 'especial' : ''; ?>"><?php echo $password; ?></span> 
             </div>
 
             <div>
                <span>Telèfon: </span>
-                <span><?php echo $telefon; ?></span> 
+                <span class="<?php echo ($telefon === 'Valor Buit') ? 'especial' : ''; ?>"><?php echo $telefon; ?></span> 
             </div>
 
             <div>
                <span>Donació: </span>
-                <span><?php echo $donacio; ?></span> 
+                <span class="<?php echo ($donacio === 'Valor Buit') ? 'especial' : ''; ?>"><?php echo $donacio; ?></span> 
             </div>
 
             <div>
                <span>Continent: </span>
-                <span><?php echo $continent; ?></span> 
+                <span class="<?php echo ($continent === 'Valor Buit') ? 'especial' : ''; ?>"><?php echo $continent; ?></span> 
             </div>
             
         </main>

@@ -1,1 +1,3 @@
-<h1>Apadrina un animal en perill d'extinció</h1>
+<div id="cap">
+    <h1>Apadrina un animal en perill d'extinció</h1>
+</div>

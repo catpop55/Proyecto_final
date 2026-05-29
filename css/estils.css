@@ -1,0 +1,377 @@
+/* General */
+
+body{
+    background-color:#dedcdc;
+	font-family: arial;
+	font-size: large;
+	line-height: 2em;
+}
+
+#wrapper{
+	margin:10px auto 10px auto;
+    width:80%;
+}
+
+/* Menú */
+
+#menu {
+    justify-content: center; 
+    list-style-type: none; 
+    border-radius: 5px;
+	margin-right: 50px;
+    border: 1px solid #016901; 
+    display: flex; 
+    margin-left: 50px;
+    gap: 50px; 
+    padding: 20px; 
+}
+
+#menu li a {
+    font-weight: bold;
+    letter-spacing: 1px; 
+    text-decoration: none; 
+    transition: all 0.3s ease;
+    background-color: white;
+    border: 2px solid #e0133c; 
+    border-radius: 50px; 
+    padding: 1px 50px; 
+    display: inline-block;
+    font-size: 16px;
+    color: #51018a; 
+}
+
+
+/* Cap */
+
+#cap h1{
+	color: rgb(253, 4, 4);
+    margin-left: 10%;
+	margin-right: 10%;
+	padding: 10px 300px 10px 300px;
+	background-color: rgb(248, 241, 241);
+	border-radius: 15px;
+    border: 2px solid #fa0707;
+}
+
+#contenedor-cap {
+	border-radius: 5px; 
+    padding: 15px; 
+	margin:10px auto 10px auto;
+    border: 2px solid #229222;
+    text-align: center;
+    background: linear-gradient(to bottom, #defadf, #93f793);
+    width: 80%;
+}
+
+#contenedor-menu {
+	padding: 15px; 
+    background: linear-gradient(to bottom, #dbfadc, #94f894);
+    width: 80%;
+	margin:10px auto 10px auto;
+    border: 2px solid #248924; 
+    border-radius: 5px; 
+}
+
+
+
+
+
+
+
+
+
+/* 3. Inici */
+
+/* El título "Inici" en forma de píldora */
+.titulo {
+    background-color: #b1f76b;
+    color: #ff0101;
+    display: inline-block;
+	width: 50%;
+    border-radius: 10px;
+    border: 3px solid #fff;
+    margin-top: -10px; /* Ajuste visual */
+    margin-bottom: 15px;
+	/* padding-top: 5px; */
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.caja-texto p {
+    background-color: rgba(255, 255, 255, 0.6); /* Fondo blanco semitransparente */
+    padding: 15px;
+    border-radius: 10px;
+    border: 1px solid #aaa;
+    text-align: justify; /* Texto justificado como en la imagen */
+    margin: 0 40px; /* Margen a los lados */
+}
+
+.seccion-inici {
+	width: 80%;
+	margin:10px auto 10px auto;
+    border: 2px solid #228B22;
+    padding: 15px; /* Espacio entre el borde nav y el borde ul */
+    background: linear-gradient(to bottom, #dfffe0, #98fb98); /* Degradado verde claro de fondo */
+    border-radius: 5px; /* Un poco redondeado en las esquinas */
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* La caja de las imágenes */
+.caja-imagenes {
+    border: 2px solid #b22222; /* Borde rojo oscuro */
+    background: linear-gradient(to bottom, #ff4d4d, #ffcccc); /* Degradado rojo */
+    border-radius: 10px;
+    padding: 20px;
+    display: flex;
+    justify-content: center; /* Centrar las imágenes */
+    gap: 20px; /* Espacio entre las dos fotos */
+}
+
+.caja-imagenes img {
+    width: 45%; /* Que ocupen casi la mitad cada una */
+    height: 300px;
+    object-fit: cover;
+}
+
+/* La caja del texto (Verde) */
+.caja-texto {
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+}
+
+
+
+
+
+
+
+
+/* 4. APADRINA --- */
+.seccion-apadrina {
+	width: 80%;
+	margin:10px auto 10px auto;
+    border: 2px solid #228B22;
+    padding: 15px; /* Espacio entre el borde nav y el borde ul */
+    background: linear-gradient(to bottom, #dfffe0, #98fb98); /* Degradado verde claro de fondo */
+    border-radius: 5px; /* Un poco redondeado en las esquinas */
+    text-align: center; /* Todo centrado */
+}
+
+/* Estilo para la barra de franjas amarillas y negras */
+.barra-construccion {
+    width: 80%; /* Que no ocupe todo el ancho */
+    margin: 0 auto 20px auto; /* Centrado horizontalmente */
+    padding: 10px;
+    border-radius: 5px;
+    
+    /* El truco del degradado repetido para hacer las rayas */
+    background: repeating-linear-gradient(
+        45deg,
+        #000,
+        #000 10px,
+        #ffd700 10px,
+        #ffd700 20px
+    );
+    
+    /* Sombra para darle volumen */
+    box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+}
+
+/* El texto blanco con letras rojas dentro de la barra */
+.aviso-texto {
+    background-color: white;
+    color: red;
+    font-weight: bold;
+    font-size: 1.2em;
+    padding: 5px 20px;
+    border: 2px solid #ff0000; /* Borde rojo fino */
+    border-radius: 5px;
+    display: inline-block;
+    text-transform: uppercase; /* Ponerlo en mayúsculas automáticamente */
+}
+
+/* Ajustes para la foto del gorila */
+.contenedor-foto-apadrina img {
+    max-width: 60%; /* Ajusta el tamaño de la foto */
+    height: auto;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* 5. REGISTRE --- */
+
+.seccion-registre {
+	width: 80%;
+	margin:10px auto 10px auto;
+    border: 2px solid #228B22;
+    padding: 15px; /* Espacio entre el borde nav y el borde ul */
+    background: linear-gradient(to bottom, #dfffe0, #98fb98); /* Degradado verde claro de fondo */
+    border-radius: 5px; /* Un poco redondeado en las esquinas */
+    text-align: center; /* Todo centrado */
+}
+
+/* Estilo de cada fila del formulario */
+.fila-form {
+    border: 2px solid #006400; /* Borde verde oscuro fino */
+    border-radius: 10px; /* Bordes redondeados */
+    margin-bottom: 10px;
+	margin-left: 10%;
+	margin-right: 10%;
+    padding: 8px 20px;
+    display: flex;
+    justify-content: space-between; /* Separa label a la izq e input a la der */
+    align-items: center;
+    background-color: transparent; /* O un verde muy sutil si prefieres */
+}
+
+/* Etiquetas (Labels) */
+.fila-form label {
+    font-weight: bold;
+    color: #000;
+    width: 30%; /* Ancho fijo para alinear */
+    text-align: right;
+    margin-right: 20px;
+}
+
+/* Inputs generales */
+.fila-form input[type="text"],
+.fila-form input[type="email"],
+.fila-form input[type="password"],
+.fila-form input[type="tel"],
+.fila-form select {
+	margin-right: 20%;
+    width: 50%;
+    padding: 5px;
+    border: 1px solid #ccc;
+    border-radius: 3px;
+}
+
+/* Botones de abajo */
+.fila-botones {
+    border: 2px solid #006400;
+    border-radius: 10px;
+    padding: 15px;
+    margin-top: 20px;
+	margin-left: 10%;
+	margin-right: 10%;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.fila-radio {
+    justify-content: center; /* Centrado */
+    gap: 10px;
+}
+
+.etiqueta-radio {
+    font-weight: bold;
+    margin-right: 15px;
+}
+
+.opciones-radio label {
+    font-weight: normal;
+    text-align: left;
+    width: auto;
+    margin-right: 10px;
+    font-size: 0.9em;
+}
+
+.boton-form {
+    padding: 5px 20px;
+    border: 1px solid #000;
+    background-color: #eee;
+    cursor: pointer;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+.boton-form:hover {
+    background-color: #ddd;
+}
+
+
+
+
+
+
+
+
+/* 6. CONTACTE --- */
+
+.seccion-contacte {
+	width: 80%;
+	margin: 10px auto 10px auto;
+    border: 2px solid #228B22;
+    padding: 15px; /* Espacio entre el borde nav y el borde ul */
+    background: linear-gradient(to bottom, #dfffe0, #98fb98); /* Degradado verde claro de fondo */
+    border-radius: 5px; /* Un poco redondeado en las esquinas */
+    text-align: center; /* Todo centrado */
+}
+
+/* Estilo específico para el área de texto */
+.fila-form textarea {
+	margin-right: 20%;
+    width: 50%;
+    padding: 5px;
+    border: 1px solid #ccc;
+    border-radius: 3px;
+    resize: vertical; /* Permite al usuario estirar la caja hacia abajo */
+}
+
+/* Ajuste para alinear la etiqueta "Misatge" arriba */
+/* Esto hace que el texto "Misatge:" se quede arriba a la izquierda, 
+   en vez de centrado verticalmente como en los inputs normales */
+.fila-textarea {
+    align-items: flex-start; 
+}
+
+
+
+
+/* 7. Footer */
+
+#contenedor-peu{
+	width: 80%;
+	margin:10px auto 10px auto;
+    border: 2px solid #228B22; /* Borde verde bosque */
+    padding: 15px;
+    background: linear-gradient(to bottom, #dfffe0, #98fb98); /* Degradado verde claro de fondo */
+    border-radius: 5px; /* Un poco redondeado en las esquinas */
+	text-align: center;
+	font-size: large;
+}
+
+#contenedor-peu p{
+	border: 2px solid #ff0000;
+	border-radius: 15px;
+	padding: 0px 300px 0px 300px;
+	margin-left: 10%;
+	margin-right: 10%;
+	background-color: white;
+	color: red;
+}
+
+#copy{
+	color: #006400;
+}

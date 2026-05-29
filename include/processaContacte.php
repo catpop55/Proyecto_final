@@ -38,17 +38,17 @@
 
             <div>
                 <span>Correu electrònic: </span>
-                <span><?php echo $correu; ?></span>
+                <span class="<?php echo ($correu === 'Valor Buit') ? 'especial' : ''; ?>"><?php echo $correu; ?></span>
             </div>
 
             <div>
                 <span>Assumpte: </span>
-                <span><?php echo $assumpte; ?></span>
+                <span class="<?php echo ($assumpte === 'Valor Buit') ? 'especial' : ''; ?>"><?php echo $assumpte; ?></span>
             </div>
             
             <div>
                <span>Missatge: </span>
-                <span><?php echo $missatge; ?></span> 
+                <span class="<?php echo ($missatge === 'Valor Buit') ? 'especial' : ''; ?>"><?php echo $missatge; ?></span> 
             </div>
             
         </main>

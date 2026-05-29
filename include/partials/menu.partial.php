@@ -14,7 +14,7 @@
     // }
 ?>
 
-<ul>
+<ul id="menu">
     <li><a href="<?php echo $ruta; ?>index.php?apartat=inici">Inici</a></li>
     <li><a href="<?php echo $ruta; ?>index.php?apartat=registre">Registre</a></li>
     <li><a href="<?php echo $ruta; ?>index.php?apartat=contacte">Contacte</a></li>
