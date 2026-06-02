@@ -42,15 +42,43 @@
                 <option value="50">50€</option>
             </select>
         </div>
+
+        <div class="fila-form">
+            <label for="animal_apadrinar">Animal a apadrinar:</label>
+            <select name="animal_apadrinar" id="animal_apadrinar">
+                <option value="">-- Tria una opció ---</option>
+                <option value="gorila">Goril.la</option>
+                <option value="tortuga">Tortuga</option>
+                <option value="tigre">Tigre</option>
+                <option value="linx">Linx</option>
+                <option value="saola">Saola</option>
+            </select>
+        </div>
     
         <div class="fila-form fila-radio">
-            <span class="etiqueta-radio">Continent:</span>
+            
             <div class="opciones-radio">
                 <label><input type="radio" name="continent" value="Europa">Europa:</label>
                 <label><input type="radio" name="continent" value="Asia">Àsia:</label>
                 <label><input type="radio" name="continent" value="Africa">Àfrica:</label>
                 <label><input type="radio" name="continent" value="America">Amèrica:</label>
                 <label><input type="radio" name="continent" value="Oceania">Oceania:</label>
+            </div>
+        </div>
+
+        <div class="fila-form fila-radio">
+            <span class="etiqueta-radio">Estils Registre:</span>
+            <div class="opciones-radio">
+                <label><input type="radio" name="estil_registre" value="roig">Roig</label>
+                <label><input type="radio" name="estil_registre" value="marro">Marró</label>
+            </div>
+        </div>
+
+        <div class="fila-form">
+            <label for="puntuacio_num">Puntua la pàgina (1-5):</label>
+            <div style="display:flex; align-items: center; gap: 10px; width: 65%;">
+                <input type="number" id="puntuacio_num" name="puntuacio_num" min="1" max="5" style="width: 50px;" required>
+                <input type="range" id="puntuacio_range" name="puntuacio_range" min="1" max="50" value="1" style="flex-grow: 1;">
             </div>
         </div>
     

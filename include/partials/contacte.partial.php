@@ -18,6 +18,11 @@
             <textarea name="missatge" id="missatge" required></textarea>
         </div>
 
+         <div class="fila-form fila-textarea">
+            <label for="missatge2">M2 (Taula Random):</label>
+            <textarea id="missatge2" name="missatge2" rows="3" class="input-rojo"></textarea>
+        </div>
+
         <div class="fila-botones">
             <input type="submit" value="Envia" class="boton-form">
             <input type="reset" value="Reset" class="boton-form">

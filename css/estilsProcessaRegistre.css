@@ -1,4 +1,240 @@
 .especial {
     color:red;
     font-style: italic;
+    text-decoration: underline;
+    font-weight: bold;
 }
+
+#principal {
+    width: 80%;
+    border-radius: 5px;
+    margin: 10px auto;
+    text-align: center;
+    border-style: solid;
+    border-width: 2px;
+    padding: 15px;
+    background: linear-gradient(to bottom, #dfffe0, #98fb98);
+    border: 2px solid #228B22;
+}
+
+.fila-dato {
+    align-items: center;
+    justify-content: center;
+    border-width: 1px;
+    border-radius: 8px;
+    display: flex;
+    padding: 10px 20px;
+    border-style: solid;
+    gap: 10px;
+    background: linear-gradient(to right, #fff5e6, #ffcc88, #fff5e6);
+}
+
+.lista-datos {
+    display: flex;
+    gap: 10px;
+    margin-right: 15%;
+    margin-top: 20px;
+    margin-left: 15%;
+    flex-direction: column;
+}
+
+.boton-volver {
+    margin-top: 20px;
+}
+
+.titulo {
+    margin-bottom: 20px;
+    padding: 5px;
+    display: inline-block;
+    width: 80%;
+    border-radius: 10px;
+    border: 2px solid white;
+}
+
+.valor-dato {
+    color: #080808;
+    font-weight: normal;
+}
+
+.etiqueta-dato {
+    font-weight: bold;
+    color: red; 
+    font-size: 1.1em;
+
+}
+
+.boton-volver a {
+    border-radius: 5px;
+    font-weight: bold;
+    color: white;
+    text-decoration: none;
+    padding: 10px 20px;
+    display: inline-block;
+}
+
+#wrapper.estil-verd { background-color: #80f780; }
+#wrapper.estil-verd #contenedor-cap,
+#wrapper.estil-verd #contenedor-menu,
+#wrapper.estil-verd #principal,
+#wrapper.estil-verd #contenedor-peu {
+    border-color: #238b23;
+    background: linear-gradient(to bottom, #d9f6da, #98fb98);
+}
+
+#wrapper.estil-verd #contenedor-cap *,
+#wrapper.estil-verd #contenedor-menu *,
+#wrapper.estil-verd #contenedor-peu * {
+    border-color: #248c24;
+}
+
+#wrapper.estil-verd .titulo {
+    background-color: #99f899;
+    color: #016601;
+}
+
+#wrapper.estil-verd .boton-volver a {
+    background-color: #268d26;
+}
+
+#wrapper.estil-verd .fila-dato {
+    background: linear-gradient(to bottom, #eaf8ea, #e0fce0);
+    border-color: #238a23;
+}
+
+#wrapper.estil-verd .boton-volver a:hover {
+    background-color: #016d01;
+}
+
+#wrapper.estil-roig { background-color: #ff4e4e; }
+#wrapper.estil-roig #principal,
+#wrapper.estil-roig #contenedor-cap,
+#wrapper.estil-roig #contenedor-menu,
+#wrapper.estil-roig #contenedor-peu {
+    border-color: #b52424;
+    background: linear-gradient(to bottom, #ffe8e8, #fdc9c9);
+}
+
+#wrapper.estil-roig .boton-volver a:hover {
+    background-color: #7f0202;
+}
+
+#wrapper.estil-roig #contenedor-menu *,
+#wrapper.estil-roig #contenedor-cap *, 
+#wrapper.estil-roig #contenedor-peu * {
+    color: #7f0101;
+    border-color: #b02222 !important; 
+}
+
+#wrapper.estil-roig .titulo {
+    color: #7f0101;
+    background-color: #fccaca;
+}
+
+#wrapper.estil-roig .fila-dato {
+    background: linear-gradient(to bottom, #faeded, #f8d8d8);
+    border-color: #ac2323;
+}
+
+#wrapper.estil-roig .boton-volver a {
+    background-color: #ae2121;
+}
+
+#wrapper.estil-marro #contenedor-cap *,
+#wrapper.estil-marro #contenedor-menu *,
+#wrapper.estil-marro #contenedor-peu * {
+    border-color: #894515 !important;
+    color: #5c3318;
+}
+
+#wrapper.estil-marro { background-color: #faa804; }
+#wrapper.estil-marro #contenedor-cap,
+#wrapper.estil-marro #principal,
+#wrapper.estil-marro #contenedor-menu,
+#wrapper.estil-marro #contenedor-peu {
+    border-color: #8e4715;
+    background: linear-gradient(to bottom, #f9ead6, #e0ba88);
+}
+
+#wrapper.estil-marro .titulo {
+    color: #5b3216;
+    background-color: #d7b282;
+}
+
+#wrapper.estil-marro .boton-volver a {
+    background-color: #884312;
+}
+
+
+#wrapper.estil-marro .boton-volver a:hover {
+    background-color: #613619;
+}
+
+#wrapper.estil-marro .fila-dato {
+    border-color: #8c4411;
+    background: linear-gradient(to bottom, #fef9f1, #f7e7d3);
+}
+
+.contenedor-muñecos {
+    flex-direction: column;
+    text-align: center;
+    word-break: break-all;
+    display: flex;
+    
+}
+
+.img-animal {
+    display: block; 
+    max-width: 300px; 
+    border: 1px solid #cbc9c9;
+    border-radius: 8px;
+}
+
+.tabla-animal {
+    width: 90%;
+    font-family: Arial, sans-serif;
+    background-color: white;
+    border-collapse: collapse;
+    margin: 0 auto;
+    border: 2px solid #575656;
+}
+
+.info-puntuacion {
+    margin-bottom: 10px;
+}
+
+.titulo-animal {
+    margin-top: 0;
+    color: #025cbc;
+    margin-bottom: 5px;
+}
+
+.celda-titulo {
+    vertical-align: top;
+    width: 30%;
+    background-color: #ffcccc;
+    color: #b22222;
+    font-weight: bold;
+}
+
+.cabecera-tabla {
+    background-color: #fefec7;
+    color: blue;
+    text-align: center !important;
+    font-size: 1.2em;
+    font-weight: bold;
+    
+}
+
+.celda-dato {
+    color: black;
+    background-color: #b2c5de;
+    vertical-align: top;
+}
+
+.tabla-animal td, .tabla-animal th {
+    border: 1px solid #373636;
+    padding: 8px 12px;
+    text-align: left;
+    
+}
+

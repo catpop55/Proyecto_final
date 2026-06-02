@@ -1,4 +1,135 @@
-.especial {
-    color:red;
-    font-style: italic;
+
+
+#principal {
+    width: 80%;
+    border-radius: 5px;
+    margin: 10px auto;
+    text-align: center;
+    border-style: solid;
+    border-width: 2px;
+    padding: 15px;
+    background: linear-gradient(to bottom, #dfffe0, #98fb98);
+    border: 2px solid #228B22;
+}
+
+.titulo-pill {
+    padding: 5px 15px;
+    color: red;
+    margin-bottom: 20px;
+    background-color: #9af89a;
+    display: inline-block;
+    border: 2px solid white;
+    border-radius: 15px;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+}
+
+.lista-datos {
+    display: flex;
+    gap: 10px;
+    margin-right: 15%;
+    margin-top: 20px;
+    margin-left: 15%;
+    flex-direction: column;
+}
+
+.fila-dato {
+    align-items: center;
+    justify-content: center;
+    border-width: 1px;
+    border-radius: 8px;
+    display: flex;
+    padding: 10px 20px;
+    border-style: solid;
+    gap: 10px;
+    background: linear-gradient(to right, #fff5e6, #ffcc88, #fff5e6);
+}
+
+.fila-missatge {
+    justify-content: center;
+    align-items: center; 
+    flex-wrap: wrap;
+}
+
+.etiqueta-dato {
+    font-weight: bold;
+    color: red; 
+    font-size: 1.1em;
+
+}
+
+.valor-dato {
+    color: #030303;
+    font-weight: normal;
+}
+
+.contenedor-palabras {
+    display: flex;
+    flex-wrap: wrap; 
+    gap: 5px; 
+    justify-content: center; 
+    width: auto; 
+}
+
+.caixa-paraula {
+    padding: 3px 6px;
+    border-radius: 3px;
+    font-weight: bold;
+    font-family: monospace; 
+    border-width: 2px;
+    border-style: solid;
+    font-size: 0.9em;
+}
+
+.estil-taronja {
+    background-color: #f8f3ca; 
+    color: #d46a1e; 
+    border-color: #fbd605; 
+}
+
+.estil-verd {
+    background-color: green;
+    color: white;
+    border-color: #026b02;
+}
+
+.estil-negre {
+    background-color: black;
+    color: white;
+    border-color: #363636;
+}
+
+.boton-volver {
+    margin-top: 20px;
+}
+
+.boton-volver a {
+    text-decoration: none;
+    background-color: #f1f0f0;
+    color: black;
+    padding: 5px 15px;
+    border: 1px solid black;
+    border-radius: 5px;
+    font-weight: normal;
+    box-shadow: 2px 2px 0px black;
+    font-size: 0.9em;
+}
+
+.boton-volver a:hover {
+    background-color: #dfdcdc;
+}
+
+.tabla-random {
+    border-collapse: separate; 
+    border-spacing: 2px;
+    margin: 0 auto;
+    border: 1px solid red;
+    padding: 2px;
+}
+
+.tabla-random td {
+    padding: 10px 15px;
+    font-weight: bold;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    font-size: 1.1em;
 }
