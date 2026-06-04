@@ -42,10 +42,6 @@
         $continent = trim(htmlspecialchars($_POST['continent']));
     }
 
-    if (isset($_POST['animal_apadrinar']) && trim($_POST['animal_apadrinar']) !== "") {
-        $animal_apadrinar = trim(htmlspecialchars($_POST['animal_apadrinar']));
-    }
-
     //Estil registre
 
     if (isset($_POST['estil_registre']) && trim($_POST['estil_registre']) !== "") {
@@ -65,6 +61,14 @@
     //Animal a apadrinar
     $animal_titulo = "Animal desconegut";
     $animal_defecto = "../img/defecto.webp";
+    include "./dadesAnimals.php";
+    
+    if (isset($_POST['animal_apadrinar']) && trim($_POST['animal_apadrinar']) !== "") {
+        
+        $animal_apadrinar = trim(htmlspecialchars($_POST['animal_apadrinar']));
+        $dadesAnimal = $dadesAnimals[$animal_apadrinar];
+
+    }
 
     switch ($animal_apadrinar) {
         case 'gorila':
@@ -172,6 +176,26 @@
                         echo "<div style='text-align: center; margin-bottom: 15px;'>";
                             echo "<img src='$animal_foto' alt='$animal_titulo' style='max-width: 400px; border-radius: 5px; border: 1px solid #ccc; display:block; margin: 0 auto;'>";
                             echo "<h4 style='color: #0056b3; margin-top: 5px;'>$animal_titulo</h4>";
+
+                            if ($dadesAnimal) {
+
+                                echo "<table class='tabla-animal'>";
+                                echo "<tr>
+                                        <th colspan='2' class='cabecera-tabla'>Dades de l'animal:</th>
+                                    </tr>";
+
+                                foreach ($dadesAnimal as $clau => $valor) {
+                                    echo "<tr>";
+                                        echo "<td class='celda-titulo'>$clau</td>";
+                                        echo "<td class='celda-dato'>$valor</td>";
+                                    echo "</tr>";
+                                }
+
+                                echo "</table>";
+
+                            } else {
+                                echo "<p style='color:red;'>No hi ha informació disponible per aquest animal.</p>";
+                            }
                         echo "</div>";
                     echo "</div>";
             
@@ -196,7 +220,48 @@
                             echo "Sense valoració.";
                         }
                     echo "</div>";
-                
+
+                    echo "<div class='fila-dato' style='flex-direction: column; text-align: center;'>";
+                            echo "<h3 style='color: red; margin: 5px 0 15px 0;'>Animals del mes:</h3>";
+                            echo "<div style='display: flex; flex-wrap: wrap; gap: 15px; justify-content: center;'>";
+
+                    if (isset($_POST['animal_perill'])) {
+                        
+                        $animales_seleccionados = $_POST['animal_perill'];
+
+                        $mapa_fotos = [
+                            "Elefant africà de bosc" => "../img/elefante.jpg",
+                            "Lleopard d'Amur" => "../img/lleopard.jpg",
+                            "Marsopa de Califòrnia" => "../img/marsopa.jpg",
+                            "Mussol de Blewitt" => "../img/mussol.jpg",
+                            "Pangolí Malai" => "../img/pangoli.avif",
+                            "Saolà" => "../img/saola.jpeg"
+                        ];
+
+                        foreach ($animales_seleccionados as $animal) {
+                            if (array_key_exists($animal, $mapa_fotos)) {
+                                $ruta_foto = $mapa_fotos[$animal];
+
+                                echo "<img src='$ruta_foto' alt='$animal' title='$animal' 
+                                style='width: 200px; height: 100px; object-fit: cover;
+                                border-radius: 5px; border: 1px solid #ccc;'>";
+                                    
+                            }
+                        }
+
+                            
+                    } else {
+                        $ruta_foto = "../img/defecto.webp";
+                        $animal = "Desconocido";
+                        
+                        echo "<img src='$ruta_foto' alt='$animal' title='$animal' 
+                                style='width: 200px; height: 100px; object-fit: cover;
+                                border-radius: 5px; border: 1px solid #ccc;'>";
+                    }
+
+                        echo "</div>";
+                    echo "</div>";
+
                 ?>
             </div>
         </main>

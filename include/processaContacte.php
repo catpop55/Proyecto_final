@@ -20,6 +20,20 @@
     if (isset($_POST['missatge2']) && trim($_POST['missatge2']) !== "") {
         $missatge2 = trim(htmlspecialchars($_POST['missatge2']));
     }
+
+    function getEstiloRandom() {
+        $estilos = [
+            ['bg' => '#ffffcc', 'txt' => '#ff8c00', 'brd' => '#ffD700'], // Amarillo pálido / Naranja
+            ['bg' => '#ff69b4', 'txt' => '#ffffff', 'brd' => '#c71585'], // Rosa fuerte / Blanco
+            ['bg' => '#191970', 'txt' => '#ffffff', 'brd' => '#000080'], // Azul noche / Blanco
+            ['bg' => '#7fff00', 'txt' => '#006400', 'brd' => '#32cd32'], // Verde chartreuse / Verde oscuro
+            ['bg' => '#808080', 'txt' => '#ffffff', 'brd' => '#a9a9a9'], // Gris / Blanco
+            ['bg' => '#ff4500', 'txt' => '#ffff00', 'brd' => '#8b0000'], // Rojo naranja / Amarillo
+            ['bg' => '#ffffff', 'txt' => '#000000', 'brd' => '#000000'], // Blanco / Negro
+            ['bg' => '#000000', 'txt' => '#ffffff', 'brd' => '#ffffff']  // Negro / Blanco
+        ];
+        return $estilos[array_rand($estilos)];
+    }
 ?>
 
 <!DOCTYPE html>
@@ -80,9 +94,53 @@
                                 } else {
                                     echo "<span class='especial'>$missatge</span>";
                                 }
+                            echo "</div>";
+                        echo "</div>";
 
-                        echo "  </div>
-                        </div>";
+                    echo "<div class='fila-dato fila-missatge' style='flex-direction: column'>";
+                        echo "<span class='etiqueta-dato' style='margin-bottom: 10px; color: red'>Missatge 2:</span>";
+
+                        if ($missatge2 !== "Valor Buit" && $missatge2 !== "") {
+                            //Array de palabras
+                            $palabras2 = preg_split('/\s+/', $missatge2, -1, PREG_SPLIT_NO_EMPTY);
+                            $total_palabras = count($palabras2);
+                                    
+                            //Cálculo de columnas y filas (la raíz cuadrada del total nos da el ancho ideal)
+                            $cols = ceil(sqrt($total_palabras)); 
+                            $rows = ceil($total_palabras / $cols);
+
+                            //Generamos tabla
+                            echo "<table class='tabla-random'>";
+                            $wordIndex = 0; //Contador palabras
+
+                            for ($r = 0; $r < $rows; $r++) {
+                                echo "<tr>";
+                                for ($c = 0; $c < $cols; $c++) {
+                                            
+                                    //Si quedan palabras por generar, continuamos
+                                    if ($wordIndex < $total_palabras) {
+                                        $palabra_actual = $palabras2[$wordIndex];
+                                        $estilo = getEstiloRandom(); //Generamos estilo random
+                                                
+                                        echo "<td style='background-color: {$estilo['bg']}; 
+                                                color: {$estilo['txt']}; 
+                                                border: 4px solid {$estilo['brd']};'>
+                                                $palabra_actual
+                                                </td>";
+                                        $wordIndex++;
+                                    } else {
+                                        //Celda vacía (relleno para completar la tabla)
+                                        echo "<td style='border: none;'></td>";
+                                    }
+                                }
+                                echo "</tr>";
+                            }
+                            echo "</table>";
+                                    
+                        } else {
+                            echo "<span class='valor-dato'>$missatge2</span>";
+                        }
+                    echo "</div>";
                 ?>
             </div>
             

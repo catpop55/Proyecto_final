@@ -81,6 +81,18 @@
                 <input type="range" id="puntuacio_range" name="puntuacio_range" min="1" max="50" value="1" style="flex-grow: 1;">
             </div>
         </div>
+
+        <div class="fila-form fila-radio">
+            <span class="etiqueta-radio">Animal del mes en perill:</span>
+            <div class="opciones-radio" style="display: flex; flex-direction: column; align-items: flex-start;">
+                <label><input type="checkbox" name="animal_perill[]" value="Elefant africà de bosc"> Elefant Africà del bosc</label>
+                <label><input type="checkbox" name="animal_perill[]" value="Lleopard d'Amur"> Lleopard d'Amur</label>
+                <label><input type="checkbox" name="animal_perill[]" value="Marsopa de Califòrnia"> Marsopa de Califòrnia</label>
+                <label><input type="checkbox" name="animal_perill[]" value="Mussol de Blewitt"> Mussol de Blewitt</label>
+                <label><input type="checkbox" name="animal_perill[]" value="Pangolí Malai"> Pangolí Malai</label>
+                <label><input type="checkbox" name="animal_perill[]" value="Saolà"> Saolà</label>
+            </div>
+        </div>
     
         <div class="fila-botones">
             <input type="submit" value="Envia" class="boton-form">
