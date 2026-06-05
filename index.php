@@ -1,13 +1,17 @@
 <?php 
-    $clase_estil = "estil-verd";
+    session_start();
+    include "./include/funcions.php";
+    esborrarVariablesSession();
+
+    $clase_estil = "estil-verd"; // valor por defecto
 
     if (isset($_POST['estil'])) {
-        if ($_POST['estil'] === "roig") {
-            $clase_estil = "estil-roig";
-        } elseif ($_POST['estil'] === "marro") {
-            $clase_estil = "estil-marro";
-        }
+       $_SESSION['estil'] = $_POST['estil']; //guardamos el estilo en la session
+    } 
+    if (isset($_SESSION['estil'])) {
+        $clase_estil = "estil-" . $_SESSION['estil']; // recuperamos valor de la session
     }
+
 
     $apartat = "";
     if (isset($_GET['apartat'])) {
@@ -18,11 +22,8 @@
         $apartat = "inici";
     }
         
-    include "./include/funcions.php";
-
     $ruta_fitxer = dirname(__FILE__) . "/log/navegacio.log";
     //llamamos a la funcion para escribir en el fichero
-    
     registreNavegacio($apartat, $ruta_fitxer);
     
 ?>

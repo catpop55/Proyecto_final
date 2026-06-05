@@ -1,4 +1,14 @@
 <?php 
+    session_start();
+
+    $clase_estil = "estil-verd";
+    if (isset($_POST['estil'])) {
+        $_SESSION['estil'] = $_POST['estil'];
+    }
+    if (isset($_SESSION['estil'])) {
+        $clase_estil = "estil-" . $_SESSION['estil'];
+    }
+
     $nom = "Valor Buit";
     $cognom = "Valor Buit";
     $adreca = "Valor Buit";
@@ -10,52 +20,68 @@
     $animal_apadrinar = "Valor Buit";
     $estil_registre = "Valor Buit";
 
+    // nom
     if (isset($_POST['nom']) && trim($_POST['nom']) !== "") {
-        $nom = trim(htmlspecialchars($_POST['nom']));
+        $_SESSION['nom'] = trim(htmlspecialchars($_POST['nom']));
+    }
+    if (isset($_SESSION['nom'])) {
+        $nom = $_SESSION['nom'];
     }
 
+    // cognoms
     if (isset($_POST['cognoms']) && trim($_POST['cognoms']) !== "") {
-        $cognom = trim(htmlspecialchars($_POST['cognoms']));
+        $_SESSION['cognoms'] = trim(htmlspecialchars($_POST['cognoms']));
+    }
+    if (isset($_SESSION['cognoms'])) {
+        $cognom = $_SESSION['cognoms'];
     }
 
+    // adreça
     if (isset($_POST['adreca']) && trim($_POST['adreca']) !== "") {
-        $adreca = trim(htmlspecialchars($_POST['adreca']));
+        $_SESSION['adreca'] = trim(htmlspecialchars($_POST['adreca']));
+    }
+    if (isset($_SESSION['adreca'])) {
+        $adreca = $_SESSION['adreca'];
     }
 
+    // correu
     if (isset($_POST['correu']) && trim($_POST['correu']) !== "") {
-        $correu = trim(htmlspecialchars($_POST['correu']));
+        $_SESSION['correu'] = trim(htmlspecialchars($_POST['correu']));
+    }
+    if (isset($_SESSION['correu'])) {
+        $correu = $_SESSION['correu'];
     }
 
+    // contraseña
     if (isset($_POST['password']) && trim($_POST['password']) !== "") {
-        $password = trim(htmlspecialchars($_POST['password']));
+        $_SESSION['password'] = trim(htmlspecialchars($_POST['password']));
+    }
+    if (isset($_SESSION['password'])) {
+        $password = $_SESSION['password'];
     }
 
+    // telefon
     if (isset($_POST['telefon']) && trim($_POST['telefon']) !== "") {
-        $telefon = trim(htmlspecialchars($_POST['telefon']));
+        $_SESSION['telefon'] = trim(htmlspecialchars($_POST['telefon']));
+    }
+    if (isset($_SESSION['telefon'])) {
+        $telefon = $_SESSION['telefon'];
     }
 
+    // donacio
     if (isset($_POST['donacio']) && trim($_POST['donacio']) !== "") {
-        $donacio = trim(htmlspecialchars($_POST['donacio']));
+        $_SESSION['donacio'] = trim(htmlspecialchars($_POST['donacio']));
+    }
+    if (isset($_SESSION['donacio'])) {
+        $donacio = $_SESSION['donacio'];
     }
 
+    // continent
     if (isset($_POST['continent']) && trim($_POST['continent']) !== "") {
-        $continent = trim(htmlspecialchars($_POST['continent']));
+        $_SESSION['continent'] = trim(htmlspecialchars($_POST['continent']));
     }
-
-    //Estil registre
-
-    if (isset($_POST['estil_registre']) && trim($_POST['estil_registre']) !== "") {
-        $estil_registre = trim(htmlspecialchars($_POST['estil_registre']));
-    }
-
-    $clase_estil = "estil-verd";
-
-    if ($estil_registre == "roig") {
-        $clase_estil = "estil-roig";
-    } elseif ($estil_registre == "marro") {
-        $clase_estil = "estil-marro";
-    } else {
-        $clase_estil = "estil-verd";
+    if (isset($_SESSION['continent'])) {
+        $continent = $_SESSION['continent'];
     }
 
     //Animal a apadrinar
@@ -66,10 +92,11 @@
     include "./dadesAnimals.php";
     
     if (isset($_POST['animal_apadrinar']) && trim($_POST['animal_apadrinar']) !== "") {
-        
-        $animal_apadrinar = trim(htmlspecialchars($_POST['animal_apadrinar']));
+        $_SESSION['animal_apadrinar'] = trim(htmlspecialchars($_POST['animal_apadrinar']));
+    }
+    if (isset($_SESSION['animal_apadrinar'])) {
+        $animal_apadrinar =  $_SESSION['animal_apadrinar'];
         $dadesAnimal = $dadesAnimals[$animal_apadrinar];
-
     }
 
     switch ($animal_apadrinar) {
@@ -107,15 +134,31 @@
     $num_slider = 0;
 
     if (isset($_POST['puntuacio_num']) && isset($_POST['puntuacio_range'])) {
-        $num_input = (int)$_POST['puntuacio_num'];
-        $num_slider = (int)$_POST['puntuacio_range'];
-
+        $_SESSION['puntuacio_num'] = (int)$_POST['puntuacio_num'];
+        $_SESSION['puntuacio_range'] = (int)$_POST['puntuacio_range'];
+    }
+    if (isset($_SESSION['puntuacio_num']) && isset($_SESSION['puntuacio_range'])) {
+        $num_input = $_SESSION['puntuacio_num'];
+        $num_slider = $_SESSION['puntuacio_range'];
         $puntuacion_final = $num_input * $num_slider;
     }
 
     include "./funcions.php";
     $ruta_fitxer = dirname(__FILE__, 2) . "/log/accionsUsuari.log";
     registreAccionsUsuari("registre", $correu, $ruta_fitxer);
+
+    // BASE DE DATOS
+
+    $resultat = insereixUsuari($nom, $cognom, $correu, $password);
+
+    if ($resultat == "usuariInserit") {
+        $mensatge_sql = "Usuari " . $correu . " inserit correctamente en la base de dades";
+    } elseif ($resultat == "usuariExisteix") {
+        $mensatge_sql = "Error: Usuari " . $correu . " no s'ha pogut inserir, correu ja existeix!"; 
+    } else {
+        $mensatge_sql = "Error: Usuari " . $correu . " no s'ha pogut inserir correctament en la base de dades";
+    }
+
 ?>
 
 <!DOCTYPE html>
@@ -136,6 +179,7 @@
             <?php include './partials/menu.partial.php'; ?>
         </nav>
         <main id="principal">
+            <h2 class="mensaje_sql"><?php echo $mensatge_sql; ?> </h2>
             <h2 class="titulo">Dades de Registre d'Usuari</h2>
             <div class="lista-datos">
                 <?php 
@@ -231,42 +275,42 @@
                             echo "<h3 style='color: red; margin: 5px 0 15px 0;'>Animals del mes:</h3>";
                             echo "<div style='display: flex; flex-wrap: wrap; gap: 15px; justify-content: center;'>";
 
-                    if (isset($_POST['animal_perill'])) {
+                                if (isset($_POST['animal_perill'])) {
+                                    $_SESSION['animal_perill'] = serialize($_POST['animal_perill']);
+                                }
+
+                                if (isset($_SESSION['animal_perill'])) {
+                                    $animales_seleccionados = unserialize($_SESSION['animal_perill']);
                         
-                        $animales_seleccionados = $_POST['animal_perill'];
+                                    $mapa_fotos = [
+                                        "Elefant africà de bosc" => "../img/elefante.jpg",
+                                        "Lleopard d'Amur" => "../img/lleopard.jpg",
+                                        "Marsopa de Califòrnia" => "../img/marsopa.jpg",
+                                        "Mussol de Blewitt" => "../img/mussol.jpg",
+                                        "Pangolí Malai" => "../img/pangoli.avif",
+                                        "Saolà" => "../img/saola.jpeg"
+                                    ];
 
-                        $mapa_fotos = [
-                            "Elefant africà de bosc" => "../img/elefante.jpg",
-                            "Lleopard d'Amur" => "../img/lleopard.jpg",
-                            "Marsopa de Califòrnia" => "../img/marsopa.jpg",
-                            "Mussol de Blewitt" => "../img/mussol.jpg",
-                            "Pangolí Malai" => "../img/pangoli.avif",
-                            "Saolà" => "../img/saola.jpeg"
-                        ];
+                                    foreach ($animales_seleccionados as $animal) {
+                                        if (array_key_exists($animal, $mapa_fotos)) {
+                                            $ruta_foto = $mapa_fotos[$animal];
 
-                        foreach ($animales_seleccionados as $animal) {
-                            if (array_key_exists($animal, $mapa_fotos)) {
-                                $ruta_foto = $mapa_fotos[$animal];
+                                            echo "<img src='$ruta_foto' alt='$animal' title='$animal' 
+                                            style='width: 200px; height: 100px; object-fit: cover;
+                                            border-radius: 5px; border: 1px solid #ccc;'>";
+                                        }
+                                    }
 
-                                echo "<img src='$ruta_foto' alt='$animal' title='$animal' 
-                                style='width: 200px; height: 100px; object-fit: cover;
-                                border-radius: 5px; border: 1px solid #ccc;'>";
-                                    
-                            }
-                        }
-
-                            
-                    } else {
-                        $ruta_foto = "../img/defecto.webp";
-                        $animal = "Desconocido";
+                                } else {
+                                    $ruta_foto = "../img/defecto.webp";
+                                    $animal = "Desconocido";
                         
-                        echo "<img src='$ruta_foto' alt='$animal' title='$animal' 
-                                style='width: 200px; height: 100px; object-fit: cover;
-                                border-radius: 5px; border: 1px solid #ccc;'>";
-                    }
-
+                                    echo "<img src='$ruta_foto' alt='$animal' title='$animal' 
+                                        style='width: 200px; height: 100px; object-fit: cover;
+                                        border-radius: 5px; border: 1px solid #ccc;'>";
+                                }
+                            echo "</div>";
                         echo "</div>";
-                    echo "</div>";
 
                 ?>
             </div>

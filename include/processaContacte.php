@@ -1,24 +1,49 @@
 <?php 
+    session_start();
+
+    $clase_estil = "estil-verd";
+    if (isset($_POST['estil'])) {
+        $_SESSION['estil'] = $_POST['estil'];
+    }
+    if (isset($_SESSION['estil'])) {
+        $clase_estil = "estil-" . $_SESSION['estil'];
+    }
+
     $correu = "Valor Buit";
     $assumpte = "Valor Buit";
     $missatge = "Valor Buit";
     $missatge2 = "Valor Buit";
 
+    // correu
     if (isset($_POST['correu']) && trim($_POST['correu']) !== "") {
-        $correu = trim(htmlspecialchars($_POST['correu']));
+        $_SESSION['correu'] = trim(htmlspecialchars($_POST['correu']));
+    }
+    if (isset($_SESSION['correu'])) {
+        $correu = $_SESSION['correu'];
     }
 
+    // assumpte
     if (isset($_POST['assumpte']) && trim($_POST['assumpte']) !== "") {
-       $assumpte = trim(htmlspecialchars($_POST['assumpte']));
+       $_SESSION['assumpte'] = trim(htmlspecialchars($_POST['assumpte']));
+    }
+    if (isset($_SESSION['assumpte'])) {
+        $assumpte = $_SESSION['assumpte'];
     }
 
+    // missatge 1
     if (isset($_POST['missatge']) && trim($_POST['missatge']) !== "") {
-        $missatge = trim(htmlspecialchars($_POST['missatge']));
+       $_SESSION['missatge'] = trim(htmlspecialchars($_POST['missatge']));
+    }
+    if (isset($_SESSION['missatge'])) {
+        $missatge = $_SESSION['missatge'];
     }
 
-    // Recogemos Missatge 2
+    // missatge 2
     if (isset($_POST['missatge2']) && trim($_POST['missatge2']) !== "") {
-        $missatge2 = trim(htmlspecialchars($_POST['missatge2']));
+        $_SESSION['missatge2'] = trim(htmlspecialchars($_POST['missatge2']));
+    }
+    if (isset($_SESSION['missatge2'])) {
+        $missatge2 = $_SESSION['missatge2'];
     }
 
     function getEstiloRandom() {
@@ -50,7 +75,7 @@
     <link rel="stylesheet" href="../css/estilsProcessaContacte.css" >
 </head>
 <body>
-    <div id="wrapper">
+    <div id="wrapper" class="<?php echo $clase_estil; ?>">
         <header id="contenedor-cap">
             <?php include './partials/cap.partial.php'; ?>
         </header>

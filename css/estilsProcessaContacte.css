@@ -133,3 +133,13 @@
     text-align: center;
     font-size: 1.1em;
 }
+
+#wrapper.estil-roig #principal {
+    background: linear-gradient(to bottom, #ffe8e8, #fdc9c9);
+    border-color: #b52424;
+}
+
+#wrapper.estil-marro #principal {
+    background: linear-gradient(to bottom, #f9ead6, #e0ba88);
+    border-color: #8e4715;
+}

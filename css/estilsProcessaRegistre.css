@@ -72,7 +72,7 @@
     display: inline-block;
 }
 
-#wrapper.estil-verd { background-color: #80f780; }
+#wrapper.estil-verd { background-color: transparent; }
 #wrapper.estil-verd #contenedor-cap,
 #wrapper.estil-verd #contenedor-menu,
 #wrapper.estil-verd #principal,
@@ -105,7 +105,7 @@
     background-color: #016d01;
 }
 
-#wrapper.estil-roig { background-color: #ff4e4e; }
+#wrapper.estil-roig { background-color: transparent; }
 #wrapper.estil-roig #principal,
 #wrapper.estil-roig #contenedor-cap,
 #wrapper.estil-roig #contenedor-menu,
@@ -146,7 +146,7 @@
     color: #5c3318;
 }
 
-#wrapper.estil-marro { background-color: #faa804; }
+#wrapper.estil-marro { background-color: transparent; }
 #wrapper.estil-marro #contenedor-cap,
 #wrapper.estil-marro #principal,
 #wrapper.estil-marro #contenedor-menu,
@@ -239,4 +239,29 @@
     text-align: left;
     
 }
+
+#wrapper.estil-roig #principal {
+    background: linear-gradient(to bottom, #ffe8e8, #fdc9c9);
+    border-color: #b52424;
+}
+
+#wrapper.estil-marro #principal {
+    background: linear-gradient(to bottom, #f9ead6, #e0ba88);
+    border-color: #8e4715;
+}
+
+/* SQL */
+
+.mensaje_sql {
+    border: 2px solid red;
+    border-radius: 15px;
+    padding: 10px 20px;
+    background-color: white;
+    color: red;
+    font-size: 1em;
+    text-align: center;
+    margin: 10px 5%;
+}
+
+
 

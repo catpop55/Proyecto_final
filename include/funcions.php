@@ -51,4 +51,63 @@
         file_put_contents($ruta_fitxero, $texto, FILE_APPEND);
 
     };
+
+    function esborrarVariablesSession() :void {
+        unset($_SESSION['correu']);
+        unset($_SESSION['assumpte']);
+        unset($_SESSION['missatge']);
+        unset($_SESSION['missatge2']);
+
+        unset($_SESSION['nom']);
+        unset($_SESSION['cognoms']);
+        unset($_SESSION['adreca']);
+        unset($_SESSION['password']);
+        unset($_SESSION['telefon']);
+        unset($_SESSION['donacio']);
+        unset($_SESSION['continent']);
+        unset($_SESSION['animal_apadrinar']);
+        unset($_SESSION['puntuacio_num']);
+        unset($_SESSION['puntuacio_range']);
+        unset($_SESSION['animal_perill']);
+    }
+
+    function insereixUsuari(string $nom, string $cognoms, string $correu, string $contrasenya): string {
+        try {
+            $conexio = new PDO('mysql:host=localhost;dbname=projectePHPCatalin', 'root', 'root');
+            $conexio->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+            if (usuariExisteix($correu)) {
+                return "usuariExisteix";
+            } else {
+                $sql = "INSERT INTO usuari (nom, cognoms, email, contrasenya)
+                VALUES (:nom, :cognoms, :email, :contrasenya)";
+                $stmt = $conexio->prepare($sql);
+                $stmt->execute([
+                    ':nom' => $nom, 
+                    ':cognoms' => $cognoms,
+                    ':email' => $correu,
+                    ':contrasenya' => $contrasenya
+                ]);
+                return "usuariInserit";
+            }
+
+        } catch (PDOException $e) {
+            return "error: " . $e->getMessage();
+        }
+    }
+
+    function usuariExisteix(string $correu): bool {
+        try {
+            $conexio = new PDO('mysql:host=localhost;dbname=projectePHPCatalin', 'root', 'root');
+            $conexio->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+
+            $sql = "SELECT * FROM usuari WHERE email= :correu";
+            $stmt = $conexio->prepare($sql);
+            $stmt->execute([':correu' => $correu]);
+
+            return $stmt->rowCount() > 0;
+            
+        } catch (PDOException $e) {
+            return false;
+        }
+    }
 ?>
