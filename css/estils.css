@@ -12,9 +12,14 @@ body{
     background-attachment: fixed;
 }
 
+#principal {
+    width: 100%;
+}
+
 #wrapper{
 	margin:10px auto 10px auto;
     width:80%;
+    overflow: hidden;
 }
 
 /* Menú */
@@ -116,6 +121,7 @@ body{
     border: 2px solid #228B22;
     padding: 15px; /* Espacio entre el borde nav y el borde ul */
     background: linear-gradient(to bottom, #dfffe0, #98fb98); /* Degradado verde claro de fondo */
+    border: 2px solid #228B22;
     border-radius: 5px; /* Un poco redondeado en las esquinas */
     display: flex;
     flex-direction: column;
@@ -423,4 +429,155 @@ select:required:valid,
 textarea:required:valid {
     border: 4px solid #228B22; /* Verde bosque */
     background-color: #f0fff0; /* Fondo verde muy clarito opcional */
+}
+
+#contenedor-principal {
+    background: transparent;
+    padding: 0;
+}
+
+
+
+
+
+/* ESTIL VERD/ ROIG / MARRO */
+
+#wrapper.estil-verd { background-color: transparent; }
+#wrapper.estil-verd #contenedor-cap,
+#wrapper.estil-verd #contenedor-menu,
+
+#wrapper.estil-verd #contenedor-peu {
+    border-color: #238b23;
+    background: linear-gradient(to bottom, #d9f6da, #98fb98);
+}
+
+#wrapper.estil-verd #principal {
+    border-color: #238b23;
+    background: transparent;
+}
+
+#wrapper.estil-verd .seccion-apadrina,
+#wrapper.estil-verd .seccion-inici,
+#wrapper.estil-verd .seccion-registre,
+#wrapper.estil-verd .seccion-contacte {
+    background: linear-gradient(to bottom, #dfffe0, #98fb98);
+    border-color: #228B22;
+}
+
+#wrapper.estil-verd #contenedor-cap *,
+#wrapper.estil-verd #contenedor-menu *,
+#wrapper.estil-verd #contenedor-peu * {
+    border-color: #248c24;
+}
+
+#wrapper.estil-verd .titulo {
+    background-color: #99f899;
+    color: #016601;
+}
+
+#wrapper.estil-verd .boton-volver a {
+    background-color: #268d26;
+}
+
+#wrapper.estil-verd .fila-dato {
+    background: linear-gradient(to bottom, #eaf8ea, #e0fce0);
+    border-color: #238a23;
+}
+
+#wrapper.estil-verd .boton-volver a:hover {
+    background-color: #016d01;
+}
+
+#wrapper.estil-roig { background-color: transparent; }
+#wrapper.estil-roig #contenedor-cap,
+#wrapper.estil-roig #contenedor-menu,
+#wrapper.estil-roig #contenedor-peu {
+    border-color: #b52424;
+    background: linear-gradient(to bottom, #ffe8e8, #fdc9c9);
+}
+
+#wrapper.estil-roig #principal {
+    border-color: #b52424;
+    background: transparent;
+}
+
+#wrapper.estil-roig .boton-volver a:hover {
+    background-color: #7f0202;
+}
+
+#wrapper.estil-roig #contenedor-menu *,
+#wrapper.estil-roig #contenedor-cap *, 
+#wrapper.estil-roig #contenedor-peu * {
+    color: #7f0101;
+    border-color: #b02222 !important; 
+}
+
+#wrapper.estil-roig .seccion-apadrina,
+#wrapper.estil-roig .seccion-inici,
+#wrapper.estil-roig .seccion-registre,
+#wrapper.estil-roig .seccion-contacte {
+    background: linear-gradient(to bottom, #ffe8e8, #fdc9c9);
+    border-color: #b52424;
+}
+
+#wrapper.estil-roig .titulo {
+    color: #7f0101;
+    background-color: #fccaca;
+}
+
+#wrapper.estil-roig .fila-dato {
+    background: linear-gradient(to bottom, #faeded, #f8d8d8);
+    border-color: #ac2323;
+}
+
+#wrapper.estil-roig .boton-volver a {
+    background-color: #ae2121;
+}
+
+#wrapper.estil-marro #contenedor-cap *,
+#wrapper.estil-marro #contenedor-menu *,
+#wrapper.estil-marro #contenedor-peu * {
+    border-color: #894515 !important;
+    color: #5c3318;
+}
+
+#wrapper.estil-marro .seccion-apadrina,
+#wrapper.estil-marro .seccion-inici,
+#wrapper.estil-marro .seccion-registre,
+#wrapper.estil-marro .seccion-contacte {
+    background: linear-gradient(to bottom, #f9ead6, #e0ba88);
+    border-color: #8e4715;
+}
+
+#wrapper.estil-marro { background-color:transparent; }
+#wrapper.estil-marro #contenedor-cap,
+
+#wrapper.estil-marro #contenedor-menu,
+#wrapper.estil-marro #contenedor-peu {
+    border-color: #8e4715;
+    background: linear-gradient(to bottom, #f9ead6, #e0ba88);
+}
+
+#wrapper.estil-marro #principal {
+    border-color: #8e4715;
+    background: transparent;
+}
+
+#wrapper.estil-marro .titulo {
+    color: #5b3216;
+    background-color: #d7b282;
+}
+
+#wrapper.estil-marro .boton-volver a {
+    background-color: #884312;
+}
+
+
+#wrapper.estil-marro .boton-volver a:hover {
+    background-color: #613619;
+}
+
+#wrapper.estil-marro .fila-dato {
+    border-color: #8c4411;
+    background: linear-gradient(to bottom, #fef9f1, #f7e7d3);
 }

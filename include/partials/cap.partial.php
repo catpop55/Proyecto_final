@@ -13,6 +13,8 @@
 
         $fecha_actual = $dies[$dia_setmana] . ", " . $dia_mes . " de " . $mesos[$mes_any] . " de " . $any;
 
+        include __DIR__ . "/css.partial.php";
+
         echo "<div class='caja-fecha'>";
         echo $fecha_actual;
         echo "</div>";

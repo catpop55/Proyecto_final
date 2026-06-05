@@ -61,6 +61,8 @@
     //Animal a apadrinar
     $animal_titulo = "Animal desconegut";
     $animal_defecto = "../img/defecto.webp";
+    $dadesAnimal = null;
+    /** @var array $dadesAnimals */
     include "./dadesAnimals.php";
     
     if (isset($_POST['animal_apadrinar']) && trim($_POST['animal_apadrinar']) !== "") {
@@ -110,6 +112,10 @@
 
         $puntuacion_final = $num_input * $num_slider;
     }
+
+    include "./funcions.php";
+    $ruta_fitxer = dirname(__FILE__, 2) . "/log/accionsUsuari.log";
+    registreAccionsUsuari("registre", $correu, $ruta_fitxer);
 ?>
 
 <!DOCTYPE html>

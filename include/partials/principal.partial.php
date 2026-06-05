@@ -1,13 +1,6 @@
 <?php
-
-$apartat = "";
-if (isset($_GET['apartat'])) {
-    $apartat = $_GET['apartat'];
-} else {
-    $apartat = "inici";
-}
-
-
+    /** @var string $apartat */
+    
     switch ($apartat) {
         case 'inici':
             include './include/partials/inici.partial.php';

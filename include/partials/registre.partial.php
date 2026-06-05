@@ -66,14 +66,6 @@
             </div>
         </div>
 
-        <div class="fila-form fila-radio">
-            <span class="etiqueta-radio">Estils Registre:</span>
-            <div class="opciones-radio">
-                <label><input type="radio" name="estil_registre" value="roig">Roig</label>
-                <label><input type="radio" name="estil_registre" value="marro">Marró</label>
-            </div>
-        </div>
-
         <div class="fila-form">
             <label for="puntuacio_num">Puntua la pàgina (1-5):</label>
             <div style="display:flex; align-items: center; gap: 10px; width: 65%;">
