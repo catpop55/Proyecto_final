@@ -110,4 +110,9 @@
             return false;
         }
     }
+
+    function redireccionError(string $ruta): void {
+        header("Location: " . $ruta);
+        die();
+    }
 ?>

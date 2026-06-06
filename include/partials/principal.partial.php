@@ -14,6 +14,9 @@
         case 'apadrina':
             include './include/partials/apadrina.partial.php';
             break;
+        case 'admin':
+            include './include/partials/admin.partial.php';
+            break;
         default:
             include './include/partials/inici.partial.php';
             break;

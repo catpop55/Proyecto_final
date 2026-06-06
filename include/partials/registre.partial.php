@@ -27,6 +27,17 @@
             <label for="password">Contrasenya:</label>
             <input type="password" id="password" name="password" required>
         </div>
+
+        <div class="fila-form">
+            <label for="password2">Confirma Contrasenya:</label>
+            <input type="password" id="password2" name="password2" required>
+        </div>
+
+        <?php 
+            if ($error === 'contrasenya') {
+                echo "<p class='error-contrasenya'>Les contrasenyes no coincideixen</p>";
+            }
+        ?>
     
         <div class="fila-form">
             <label for="telefon">Telèfon:</label>

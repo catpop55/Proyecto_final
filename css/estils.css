@@ -212,6 +212,70 @@ body{
     box-shadow: 0 4px 8px rgba(0,0,0,0.2);
 }
 
+.error-contrasenya {
+    color: red;
+    font-weight: bold;
+    border: 2px solid red;
+    border-radius: 8px;
+    padding: 5px 15px;
+    background-color: #fff0f0;
+    text-align: center;
+    font-size: 0.9em;
+    margin-left: 25%;
+    margin-right: 25%;
+}
+
+/* LOGGIN */
+
+.bloc-login {
+    border: 2px solid #7b2fbe;
+    border-radius: 8px;
+    padding: 15px 20px;
+    background: linear-gradient(to bottom, #6a1a9a, #9b4dca);
+    margin: 10px auto;
+    width: auto;
+    margin-left: 10%;
+    margin-right: 10%;
+    
+    
+}
+
+.bloc-login .fila-form {
+    background: transparent;
+    border: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    justify-content: center;
+}
+
+.bloc-login label {
+    color: white;
+    font-weight: bold;
+}
+
+.bloc-login input[type="text"],
+.bloc-login input[type="password"] {
+    border: 2px solid red;
+    border-radius: 3px;
+    padding: 5px;
+}
+
+.titulo-login {
+    background-color: #9b4dca;
+    color: white;
+    border: 2px solid #7b2fbe;
+    border-radius: 8px;
+    padding: 3px 15px;
+    display: inline-block;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+.bloc-login .boton-form {
+    margin-left: 15px;
+}
+
 
 
 
@@ -580,4 +644,16 @@ textarea:required:valid {
 #wrapper.estil-marro .fila-dato {
     border-color: #8c4411;
     background: linear-gradient(to bottom, #fef9f1, #f7e7d3);
+}
+
+.benvinguda {
+    color: #0056b3;
+    font-weight: bold;
+}
+
+.img-admin {
+    max-width: 50%;
+    height: auto;
+    border-radius: 10px;
+    margin-top: 20px;
 }

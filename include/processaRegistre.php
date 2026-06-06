@@ -159,6 +159,18 @@
         $mensatge_sql = "Error: Usuari " . $correu . " no s'ha pogut inserir correctament en la base de dades";
     }
 
+    // CONFIRMACIÓ CONTRASEÑA
+
+    $password2 = "Valor Buit";
+
+    if (isset($_POST['password2'])) {
+        $password2 = $_POST['password2'];
+    }
+
+    if ($password !== $password2) {
+        redireccionError("../index.php?apartat=registre&error=contrasenya");
+    }
+
 ?>
 
 <!DOCTYPE html>

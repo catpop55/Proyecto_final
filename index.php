@@ -25,6 +25,12 @@
     $ruta_fitxer = dirname(__FILE__) . "/log/navegacio.log";
     //llamamos a la funcion para escribir en el fichero
     registreNavegacio($apartat, $ruta_fitxer);
+
+    $error = "";
+    if (isset($_GET['error'])) {
+        $error = $_GET['error'];
+    }
+
     
 ?>
 
@@ -42,11 +48,14 @@
         <header id="contenedor-cap"> 
             <?php include './include/partials/cap.partial.php'; ?>
         </header>
-
-        <nav id="contenedor-menu">
-            <?php include './include/partials/menu.partial.php'; ?>
-        </nav>
-
+        <?php 
+            if ($apartat != "admin") {
+                echo "<nav id='contenedor-menu'>";
+                include './include/partials/menu.partial.php';
+                echo "</nav>";
+            }
+        ?>
+        
         <main id="principal">
             <?php include './include/partials/principal.partial.php'; ?>
         </main>
