@@ -657,3 +657,37 @@ textarea:required:valid {
     border-radius: 10px;
     margin-top: 20px;
 }
+
+/* TABLA ADMINISTRADOR */
+
+.tabla-usuaris {
+    width: 90%;
+    margin: 20px auto;
+    border-collapse: collapse;
+    font-family: Arial, sans-serif;
+}
+
+.tabla-usuaris th {
+    background-color: #228B22;
+    color: white;
+    padding: 10px;
+    text-align: center;
+    border: 1px solid #006400;
+}
+
+.tabla-usuaris td {
+    padding: 8px 12px;
+    border: 1px solid #006400;
+    text-align: center;
+    background-color: #f0fff0;
+}
+
+.tabla-usuaris tr:nth-child(even) td {
+    background-color: #dfffe0;
+}
+
+.tabla-usuaris .fila-admin td {
+    font-style: italic;
+    background-color: #fffacd;
+    color: #888;
+}

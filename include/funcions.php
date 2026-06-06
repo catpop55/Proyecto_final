@@ -73,6 +73,7 @@
 
     function insereixUsuari(string $nom, string $cognoms, string $correu, string $contrasenya): string {
         try {
+            $contrasenya_xifrada = password_hash($contrasenya, PASSWORD_BCRYPT);
             $conexio = new PDO('mysql:host=localhost;dbname=projectePHPCatalin', 'root', 'root');
             $conexio->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
             if (usuariExisteix($correu)) {
@@ -85,7 +86,7 @@
                     ':nom' => $nom, 
                     ':cognoms' => $cognoms,
                     ':email' => $correu,
-                    ':contrasenya' => $contrasenya
+                    ':contrasenya' => $contrasenya_xifrada
                 ]);
                 return "usuariInserit";
             }

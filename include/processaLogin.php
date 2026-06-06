@@ -30,7 +30,7 @@
         $stmt->execute([':correu' => $correu]);
         $usuari = $stmt->fetch(PDO::FETCH_ASSOC);
 
-        if ($usuari['contrasenya'] === $password) {
+        if (password_verify($password, $usuari['contrasenya'])) {
             $_SESSION['nom_login'] = $usuari['nom'];
             $_SESSION['correu_login'] = $correu;
 

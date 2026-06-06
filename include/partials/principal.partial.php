@@ -1,5 +1,9 @@
 <?php
     /** @var string $apartat */
+
+    if ($apartat === 'registre' && isset($_SESSION['nom_login'])) {
+        $apartat = 'inici';
+    }
     
     switch ($apartat) {
         case 'inici':

@@ -171,6 +171,11 @@
         redireccionError("../index.php?apartat=registre&error=contrasenya");
     }
 
+    $error = "";
+    if (isset($_GET['error'])) {
+        $error = $_GET['error'];
+    }
+
 ?>
 
 <!DOCTYPE html>
