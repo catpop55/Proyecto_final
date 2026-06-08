@@ -116,4 +116,48 @@
         header("Location: " . $ruta);
         die();
     }
+
+    function mostraAnimals(): void {
+        $conexio = new PDO('mysql:host=localhost;dbname=projectePHPCatalin', 'root', 'root');
+        $conexio->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+
+        $sql = "SELECT * FROM animal";
+        $stmt = $conexio->prepare($sql);
+        $stmt->execute();
+
+        echo "<h3 class='subtitol-apadrina'>Animals disponibles</h3>";
+        echo "<div class='contenedor-animals'>";
+        
+            while ($fila = $stmt->fetch(PDO::FETCH_ASSOC)) {
+                echo "<div class='animal'>";
+                    echo "<span class='id-animal'>id: " . $fila['id'] . "</span>";
+                    echo "<h3 class='nom-animal'>" . $fila['nomcomu'] . "</h3>";
+                    echo "<div class='contenedor-imatge-animal'>";
+                        echo "<img src='./img/" . $fila['imatge'] . "' alt='imatge " . $fila['nomcomu'] . "' class='imatgeAnimal'>";
+                    echo "</div>";
+                    echo "<p class='nom-scientific'><em>" . $fila['nomcientific'] . "</em></p>";
+                    echo "<p class='descripcio-animal'>" . $fila['descripcio'] . "</p>";
+                    echo "<div class='donacio-animal'>Donació: " . $fila['donacio'] . "€</div>";
+                    mostraFormulariAnimal($fila['id']);
+                echo "</div>";
+            }
+ 
+        echo "</div>";
+
+    }
+
+    function mostraFormulariAnimal(int $id): void {
+        echo "<form id='formAnimal$id' name='formAnimal$id' action='index.php?apartat=apadrina' method='post'>";
+            echo "<div class='form-animal-contingut'>";
+                echo "<input type='hidden' id='idAnimal$id' name='idAnimal' value='$id'>";
+                echo "<div class='fila-quantitat'>";
+                    echo "<label for='quantitatAnimal$id'>Quantitat:</label>";
+                    echo "<input id='quantitatAnimal$id' name='quantitatAnimal' type='number' min='0' step='1'>";
+                echo "</div>";
+                echo "<div>";
+                    echo "<button id='enviaFormAnimal$id' name='envia' type='submit'>Afegeix al carret</button>";
+                echo "</div>";
+            echo "</div>";
+        echo "</form>";
+    }
 ?>

@@ -691,3 +691,136 @@ textarea:required:valid {
     background-color: #fffacd;
     color: #888;
 }
+
+
+
+
+
+/* TARJETAS APADRINA */
+
+.subtitol-apadrina {
+    color: #006400;
+    margin-bottom: 15px;
+}
+
+.contenedor-animals {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+    padding: 10px;
+}
+
+.animal {
+    border: 2px solid #228B22;
+    border-radius: 10px;
+    background-color: rgba(255,255,255,0.7);
+    padding: 10px;
+    width: 28%;
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+
+.id-animal {
+    background-color: #fff;
+    border: 1px solid #228B22;
+    border-radius: 5px;
+    padding: 2px 8px;
+    font-size: 0.8em;
+    font-weight: bold;
+    color: #006400;
+}
+
+.nom-animal {
+    color: #006400;
+    background-color: #b1f76b;
+    border-radius: 8px;
+    padding: 3px 10px;
+    margin: 8px 0;
+    font-size: 1em;
+}
+
+.imatgeAnimal {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+}
+
+.nom-scientific {
+    color: #555;
+    font-size: 0.85em;
+    margin: 5px 0;
+}
+
+.descripcio-animal {
+    font-size: 0.85em;
+    text-align: justify;
+    margin: 8px 5px;
+    line-height: 1.4em;
+}
+
+.donacio-animal {
+    background-color: #b1f76b;
+    border: 2px solid #228B22;
+    border-radius: 20px;
+    padding: 3px 15px;
+    font-weight: bold;
+    display: inline-block;
+    margin-top: 8px;
+}
+
+
+
+
+
+
+
+/* FORMULARI TARJETAS */
+
+.form-animal-contingut {
+    border: 2px solid #228B22;
+    border-radius: 10px;
+    padding: 10px;
+    margin-top: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.fila-quantitat {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.animal form label {
+    font-weight: bold;
+    color: #006400;
+    font-size: 0.9em;
+}
+
+.animal form input[type="number"] {
+    width: 70px;
+    padding: 3px;
+    border: 2px solid #228B22;
+    border-radius: 5px;
+    text-align: center;
+}
+
+.animal form button {
+    background-color: #b1f76b;
+    border: 2px solid #228B22;
+    border-radius: 20px;
+    padding: 3px 15px;
+    font-weight: bold;
+    cursor: pointer;
+    color: #006400;
+}
+
+.animal form button:hover {
+    background-color: #228B22;
+    color: white;
+}

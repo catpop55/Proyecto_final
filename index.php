@@ -31,6 +31,25 @@
         $error = $_GET['error'];
     }
 
+    // RECOGEMOS EL FORMULARIO DEL LAS TARJETAS PARA EL CARRITO
+
+    $id = "";
+    $cantitat = 0;
+
+    if (isset($_POST['idAnimal'])) {
+        $_SESSION['idAnimal'] = $_POST['idAnimal'];
+    }
+    if (isset($_SESSION['idAnimal'])) {
+        $id = $_SESSION['idAnimal'];
+    }
+
+    if (isset($_POST['quantitatAnimal'])) {
+        $_SESSION['quantitatAnimal'] = $_POST['quantitatAnimal'];
+    }
+    if (isset($_SESSION['quantitatAnimal'])) {
+        $cantitat = $_SESSION['quantitatAnimal'];
+    }
+
     
 ?>
 

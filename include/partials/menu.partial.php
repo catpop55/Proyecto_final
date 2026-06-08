@@ -6,12 +6,6 @@
         $ruta = "../";
     }
 
-    // function esActivo($nomApartat) {
-
-    //     if (isset($_GET['apartat']) && $_GET['apartat'] == $nomApartat) {
-    //         echo 'class="activo"'; 
-    //     }
-    // }
 ?>
 
 <ul id="menu">
