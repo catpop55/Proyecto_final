@@ -19,5 +19,12 @@
         include "./include/functionsAdmin.php";
         gestionaUsuaris();
 
+        if (isset($_GET['mostrarLog']) && $_GET['mostrarLog'] === 'true') {
+            echo "<a href='index.php?apartat=admin&mostrarLog=false'>Oculta Log</a>";
+            mostraAccionsUsuari();
+        } else {
+            echo "<a href='index.php?apartat=admin&mostrarLog=true'>Mostrar Log</a>";
+        }
+
     ?>
 </div>

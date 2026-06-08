@@ -73,8 +73,9 @@
 
     function insereixUsuari(string $nom, string $cognoms, string $correu, string $contrasenya): string {
         try {
+            include dirname(__FILE__) . "/entity/CredencialsBD.php";
             $contrasenya_xifrada = password_hash($contrasenya, PASSWORD_BCRYPT);
-            $conexio = new PDO('mysql:host=localhost;dbname=projectePHPCatalin', 'root', 'root');
+            $conexio = new PDO('mysql:host=' . CredencialsBD::SERVIDOR . ';dbname=' . CredencialsBD::BASEDADES, CredencialsBD::USUARI, CredencialsBD::CONTRASENYA);
             $conexio->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
             if (usuariExisteix($correu)) {
                 return "usuariExisteix";
@@ -98,7 +99,8 @@
 
     function usuariExisteix(string $correu): bool {
         try {
-            $conexio = new PDO('mysql:host=localhost;dbname=projectePHPCatalin', 'root', 'root');
+            include_once dirname(__FILE__) . "/entity/CredencialsBD.php";
+            $conexio = new PDO('mysql:host=' . CredencialsBD::SERVIDOR . ';dbname=' . CredencialsBD::BASEDADES, CredencialsBD::USUARI, CredencialsBD::CONTRASENYA);
             $conexio->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
             $sql = "SELECT * FROM usuari WHERE email= :correu";
@@ -118,32 +120,38 @@
     }
 
     function mostraAnimals(): void {
-        $conexio = new PDO('mysql:host=localhost;dbname=projectePHPCatalin', 'root', 'root');
-        $conexio->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
-        $sql = "SELECT * FROM animal";
-        $stmt = $conexio->prepare($sql);
-        $stmt->execute();
+        try {
+            include_once dirname(__FILE__) . "/entity/CredencialsBD.php";
+            $conexio = new PDO('mysql:host=' . CredencialsBD::SERVIDOR . ';dbname=' . CredencialsBD::BASEDADES, CredencialsBD::USUARI, CredencialsBD::CONTRASENYA);
+            $conexio->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
-        echo "<h3 class='subtitol-apadrina'>Animals disponibles</h3>";
-        echo "<div class='contenedor-animals'>";
+            $sql = "SELECT * FROM animal";
+            $stmt = $conexio->prepare($sql);
+            $stmt->execute();
+
+            echo "<h3 class='subtitol-apadrina'>Animals disponibles</h3>";
+            echo "<div class='contenedor-animals'>";
         
-            while ($fila = $stmt->fetch(PDO::FETCH_ASSOC)) {
-                echo "<div class='animal'>";
-                    echo "<span class='id-animal'>id: " . $fila['id'] . "</span>";
-                    echo "<h3 class='nom-animal'>" . $fila['nomcomu'] . "</h3>";
-                    echo "<div class='contenedor-imatge-animal'>";
-                        echo "<img src='./img/" . $fila['imatge'] . "' alt='imatge " . $fila['nomcomu'] . "' class='imatgeAnimal'>";
+                while ($fila = $stmt->fetch(PDO::FETCH_ASSOC)) {
+                    echo "<div class='animal'>";
+                        echo "<span class='id-animal'>id: " . $fila['id'] . "</span>";
+                        echo "<h3 class='nom-animal'>" . $fila['nomcomu'] . "</h3>";
+                        echo "<div class='contenedor-imatge-animal'>";
+                            echo "<img src='./img/" . $fila['imatge'] . "' alt='imatge " . $fila['nomcomu'] . "'            class='imatgeAnimal'>";
+                        echo "</div>";
+                        echo "<p class='nom-scientific'><em>" . $fila['nomcientific'] . "</em></p>";
+                        echo "<p class='descripcio-animal'>" . $fila['descripcio'] . "</p>";
+                        echo "<div class='donacio-animal'>Donació: " . $fila['donacio'] . "€</div>";
+                        mostraFormulariAnimal($fila['id']);
                     echo "</div>";
-                    echo "<p class='nom-scientific'><em>" . $fila['nomcientific'] . "</em></p>";
-                    echo "<p class='descripcio-animal'>" . $fila['descripcio'] . "</p>";
-                    echo "<div class='donacio-animal'>Donació: " . $fila['donacio'] . "€</div>";
-                    mostraFormulariAnimal($fila['id']);
-                echo "</div>";
-            }
+                }
  
-        echo "</div>";
-
+            echo "</div>";
+        } catch (PDOException $e) {
+            echo "Error: " . $e;
+        }   
+        
     }
 
     function mostraFormulariAnimal(int $id): void {

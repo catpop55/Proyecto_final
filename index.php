@@ -3,6 +3,7 @@
     include "./include/funcions.php";
     esborrarVariablesSession();
 
+
     $clase_estil = "estil-verd"; // valor por defecto
 
     if (isset($_POST['estil'])) {
@@ -22,9 +23,9 @@
         $apartat = "inici";
     }
         
-    $ruta_fitxer = dirname(__FILE__) . "/log/navegacio.log";
+    $ruta_log = dirname(__FILE__) . "/log/navegacio.log";
     //llamamos a la funcion para escribir en el fichero
-    registreNavegacio($apartat, $ruta_fitxer);
+    registreNavegacio($apartat, $ruta_log);
 
     $error = "";
     if (isset($_GET['error'])) {
@@ -78,6 +79,8 @@
         <main id="principal">
             <?php include './include/partials/principal.partial.php'; ?>
         </main>
+
+        <?php include './include/partials/carret.partial.php'; ?>
 
         <footer id="contenedor-peu">
             <?php include './include/partials/peu.partial.php'; ?>

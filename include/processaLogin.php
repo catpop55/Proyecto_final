@@ -5,6 +5,7 @@
     $correu = "Valor Buit";
     $password = "Valor Buit";
     $clase_estil = "estil-verd";
+    $ruta_log = dirname(__FILE__, 2) . "/log/accionsUsuari.log";
 
     if (isset($_POST['estil'])) {
         $_SESSION['estil'] = $_POST['estil'];
@@ -22,7 +23,8 @@
     }
 
     if (usuariExisteix($correu)) {
-        $conexio = new PDO('mysql:host=localhost;dbname=projectePHPCatalin', 'root', 'root');
+        include_once dirname(__FILE__) . "/entity/CredencialsBD.php";
+        $conexio = new PDO('mysql:host=' . CredencialsBD::SERVIDOR . ';dbname=' . CredencialsBD::BASEDADES, CredencialsBD::USUARI, CredencialsBD::CONTRASENYA);
         $conexio->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
         $sql = "SELECT * FROM usuari WHERE LOWER(email) = LOWER(:correu)";
@@ -31,6 +33,7 @@
         $usuari = $stmt->fetch(PDO::FETCH_ASSOC);
 
         if (password_verify($password, $usuari['contrasenya'])) {
+            registreAccionsUsuari("ACCÉS CORRECTE", $correu, $ruta_log);
             $_SESSION['nom_login'] = $usuari['nom'];
             $_SESSION['correu_login'] = $correu;
 
@@ -43,9 +46,11 @@
             die();
             
         } else {
+            registreAccionsUsuari("ACCÉS INCORRECTE", $correu, $ruta_log);
             redireccionError("../index.php?error=loginContrasenya");
         }
     } else {
+        registreAccionsUsuari("ACCÉS INCORRECTE", $correu, $ruta_log);
         redireccionError("../index.php?error=loginCorreu");
     }
 ?>

@@ -60,7 +60,7 @@
         return $estilos[array_rand($estilos)];
     }
 
-    include "./funcions.php";
+    include_once "./funcions.php";
     $ruta_fitxer = dirname(__FILE__, 2) . "/log/accionsUsuari.log";
     registreAccionsUsuari("contacte", $correu, $ruta_fitxer);
 ?>

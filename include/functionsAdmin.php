@@ -1,7 +1,8 @@
 <?php 
     function gestionaUsuaris(): void {
         try {
-            $conexio = new PDO('mysql:host=localhost;dbname=projectePHPCatalin', 'root', 'root');
+            include_once dirname(__FILE__) . "/entity/CredencialsBD.php";
+            $conexio = new PDO('mysql:host=' . CredencialsBD::SERVIDOR . ';dbname=' . CredencialsBD::BASEDADES, CredencialsBD::USUARI, CredencialsBD::CONTRASENYA);
             $conexio->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
             $sql = "SELECT id, nom, email, contrasenya FROM usuari";
@@ -42,6 +43,26 @@
             
         } catch (PDOException $e) {
             echo "Error: " . $e->getMessage();
+        }
+    }
+
+    function mostraAccionsUsuari(): void {
+        $lineas_fichero = file(dirname(__FILE__, 2) . "/log/accionsUsuari.log");
+
+        foreach ($lineas_fichero as $linea) {
+            if (str_contains($linea, "ACCÉS CORRECTE")) {
+                $clase = "log-correcte";
+            } elseif (str_contains($linea, "ACCÉS INCORRECTE")) {
+                $clase = "log-incorrecte";
+            } elseif (str_contains($linea, "LOGOUT")) {
+                $clase = "log-logout";
+            } elseif (str_contains($linea, "ELIMINA USUARI")) {
+                $clase = "log-eliminar";
+            } else {
+                $clase = "log-altre";
+            }
+
+            echo "<div class='$clase'>$linea</div>";
         }
     }
 ?>

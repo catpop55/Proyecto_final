@@ -1,6 +1,6 @@
 <?php 
     echo "<form action='" . $_SERVER['PHP_SELF'] . "' method='post'>";
-    echo "<input type='hidden' name='apartat' value='" . ($_GET['apartat'] ?? 'inici') . "'>";
+    echo "<input type='hidden' name='apartat' value='" . $apartat . "'>";
         echo "<div class='fila-form fila-radio'>";
             echo "<span class='etiqueta-radio'>Canvi d'estil:</span>";
             echo "<div class='opciones-radio'>";
