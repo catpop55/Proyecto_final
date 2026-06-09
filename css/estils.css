@@ -912,6 +912,7 @@ textarea:required:valid {
     text-align: center;
     margin-bottom: 8px;
     white-space: nowrap;
+    word-break: break-all;
 }
 
 #carret .dada-carret {

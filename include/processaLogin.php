@@ -37,6 +37,15 @@
             $_SESSION['nom_login'] = $usuari['nom'];
             $_SESSION['correu_login'] = $correu;
 
+            if (isset($_SESSION['carret'])) {
+                require_once dirname(__FILE__) . "/entity/Animal.php";
+                require_once dirname(__FILE__) . "/entity/CarretCompra.php";
+                $carret = unserialize($_SESSION['carret']);
+                $carret->setIdUsuari($correu);
+                $_SESSION['carret'] = serialize($carret);
+                unset($carret);
+            }
+
             if ($correu === "admin@daw.com") {
                 header("Location: " . "../index.php?apartat=admin");
             } else {

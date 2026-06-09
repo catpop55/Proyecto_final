@@ -168,4 +168,32 @@
             echo "</div>";
         echo "</form>";
     }
+
+    function nouAnimal(int $id, int $quantitat): Animal {
+        require_once dirname(__FILE__) . "/entity/CredencialsBD.php";
+        require_once dirname(__FILE__) . "/entity/Animal.php";
+        require_once dirname(__FILE__) . "/entity/CarretCompra.php";
+
+        try {
+           $conexio = new PDO('mysql:host=' .CredencialsBD::SERVIDOR .';dbname='.CredencialsBD::BASEDADES.'', CredencialsBD::USUARI, CredencialsBD::CONTRASENYA);
+            $conexio->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+
+            $sql = "SELECT * FROM animal WHERE id = :id";
+
+            $stmt = $conexio->prepare($sql);
+            $stmt->execute([':id' => $id]);
+
+            $datosAnimal = $stmt->fetch(PDO::FETCH_ASSOC);
+        
+            $nomComun = $datosAnimal['nomcomu'];
+            $nomCientific = $datosAnimal['nomcientific'];
+            $descripcio = $datosAnimal['descripcio'];
+            $donacio = $datosAnimal['donacio'];
+            $imatge = $datosAnimal['imatge'];
+
+            return new Animal($id, $nomComun, $nomCientific, $quantitat, $donacio, $descripcio, $imatge);
+        } catch (PDOException $e) {
+            throw new Exception("Error: " . $e);
+        }
+    }
 ?>

@@ -1,5 +1,7 @@
 <?php 
     session_start();
+    require_once './include/entity/Animal.php';
+    require_once './include/entity/CarretCompra.php';
     include "./include/funcions.php";
     esborrarVariablesSession();
 
@@ -34,21 +36,33 @@
 
     // RECOGEMOS EL FORMULARIO DEL LAS TARJETAS PARA EL CARRITO
 
-    $id = "";
-    $cantitat = 0;
+    if (isset($_POST['idAnimal']) && isset($_POST['quantitatAnimal'])) {
+        
 
-    if (isset($_POST['idAnimal'])) {
-        $_SESSION['idAnimal'] = $_POST['idAnimal'];
-    }
-    if (isset($_SESSION['idAnimal'])) {
-        $id = $_SESSION['idAnimal'];
-    }
+        $idAnimal = intval($_POST['idAnimal']);
+        $quantitat = intval($_POST['quantitatAnimal']);
 
-    if (isset($_POST['quantitatAnimal'])) {
-        $_SESSION['quantitatAnimal'] = $_POST['quantitatAnimal'];
-    }
-    if (isset($_SESSION['quantitatAnimal'])) {
-        $cantitat = $_SESSION['quantitatAnimal'];
+        // Obtenemos el id del usuario
+        $idUsuari = isset($_SESSION['correu_login']) ? $_SESSION['correu_login'] : session_id();
+
+        // Creamos el objeto animal con datos de la BD
+        $animal = nouAnimal($idAnimal, $quantitat);
+
+        if (isset($_SESSION['carret'])) {
+            // deserializamos porque ya existe
+            $carret = unserialize($_SESSION['carret']);
+            $carret->afegirAnimal($animal);
+        } else {
+            // creamos nou carret
+            $carret = new CarretCompra($idUsuari);
+            $carret->afegirAnimal($animal);
+        }
+
+        // serializamos el carret para poder guardarlo en la variable session
+        $_SESSION['carret'] = serialize($carret);
+        $_SESSION['idAnimal'] = $idAnimal;
+        $_SESSION['quantitatAnimal'] = $quantitat;
+        unset($carret);
     }
 
     
