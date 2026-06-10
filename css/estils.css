@@ -934,3 +934,96 @@ textarea:required:valid {
     cursor: default;
 }
 
+/* MOSTRA CARRET */
+
+.contenedor-carret {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+    padding: 10px;
+}
+
+.animal-carret {
+    border: 2px solid #228B22;
+    border-radius: 10px;
+    background-color: rgba(255,255,255,0.7);
+    padding: 10px;
+    width: 28%;
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+
+.fila-carret {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #228B22;
+    padding: 5px;
+    margin: 3px 0;
+}
+
+.etiqueta-carret {
+    color: #006400;
+    font-weight: bold;
+    font-size: 0.85em;
+}
+
+.animal-carret form {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 5px;
+    margin-top: 5px;
+}
+
+.animal-carret input[type="number"] {
+    width: 60px;
+    padding: 3px;
+    border: 2px solid #228B22;
+    border-radius: 5px;
+    text-align: center;
+}
+
+.animal-carret button {
+    background-color: #b1f76b;
+    border: 2px solid #228B22;
+    border-radius: 20px;
+    padding: 3px 10px;
+    font-weight: bold;
+    cursor: pointer;
+    color: #006400;
+}
+
+.animal-carret button:hover {
+    background-color: #228B22;
+    color: white;
+}
+
+.enllac-tornar {
+    display: block;
+    text-align: center;
+    margin-top: 15px;
+    color: #006400;
+    text-decoration: underline;
+}
+
+/* MOSTRA APADRINA */
+
+.total-general {
+    text-align: center;
+    font-weight: bold;
+    font-size: 1.1em;
+    color: #006400;
+    background-color: #b1f76b;
+    border: 2px solid #228B22;
+    border-radius: 20px;
+    padding: 5px 20px;
+    display: inline-block;
+    margin: 15px auto;
+}
+
+.contenedor-total {
+    text-align: center;
+    margin: 10px 0;
+}

@@ -25,6 +25,9 @@ class CarretCompra {
         } else {
             $this->animals[] = $animal;
         }
+        usort($this->animals, function($a, $b){
+            return $a->getId() > $b->getId();
+        });
     }
 
     public function eliminarAnimal(int $idAnimal): void {
@@ -63,7 +66,23 @@ class CarretCompra {
         }
     }
 
-    public function mostrarCarret(): void {}
+    public function mostrarCarret(): void {
+        foreach ($this->animals as $animal) {
+            echo "<div class='contenedor-carret'>";
+                echo "<div class='animal-carret'>";
+                    echo "<div class='fila-carret'><span class='etiqueta-carret'>ID:</span><span>" . $animal->getId() . "</span><a href='./include/eliminaAnimalCarret.php?id=" . $animal->getId() . "'>🗑️</a></div>";
+                    echo "<div class='fila-carret'><span class='etiqueta-carret'>Nom:</span><span>" . $animal->getNomComu() . "</span></div>";
+                    echo "<div class='fila-carret'><span class='etiqueta-carret'>Quantitat:</span><span>" . $animal->getQuantitat() . "</span></div>";
+                    echo "<div class='fila-carret'><span class='etiqueta-carret'>Donació:</span><span>" . $animal->getDonacio() . "</span></div>";
+                    echo "<form action='./include/canviaQuantitatAnimal.php?id=" . $animal->getId() . "' method='post'>";
+                        echo "<span class='etiqueta-carret'>Quantitat:</span>";
+                        echo "<input type='number' name='quantitatAnimal' value='" . $animal->getQuantitat() . "' min='1'>";
+                        echo "<button type='submit'>Canvia</button>";
+                    echo "</form>";
+                echo "</div>";
+            echo "</div>";
+        }
+    }
 
     public function buidarCarret(): void {
         $this->animals = []; 
