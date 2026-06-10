@@ -84,6 +84,28 @@ class CarretCompra {
         }
     }
 
+    public function mostrarApadrina(): void {
+    $totalGeneral = 0;
+    $totalEspecies = count($this->animals);
+
+    echo "<div class='contenedor-carret'>";
+        foreach ($this->animals as $animal) {
+            $subtotal = $animal->getQuantitat() * $animal->getDonacio();
+            $totalGeneral += $subtotal;
+            echo "<div class='animal-carret'>";
+                echo "<div class='fila-carret'><span class='etiqueta-carret'>ID:</span><span>" . $animal->getId() . "</span></div>";
+                echo "<div class='fila-carret'><span class='etiqueta-carret'>Nom:</span><span>" . $animal->getNomComu() . "</span></div>";
+                echo "<div class='fila-carret'><span class='etiqueta-carret'>Quantitat:</span><span>" . $animal->getQuantitat() . "</span></div>";
+                echo "<div class='fila-carret'><span class='etiqueta-carret'>Donació:</span><span>" . $animal->getDonacio() . "</span></div>";
+            echo "</div>";
+        }
+    echo "</div>";
+    echo "<div class='contenedor-total'>";
+        echo "<span class='total-general'>Quantitat d'espècies: " . $totalEspecies . "</span>";
+        echo "<span class='total-general'>Donació total: " . $totalGeneral . "€</span>";
+    echo "</div>";
+}
+
     public function buidarCarret(): void {
         $this->animals = []; 
     }
