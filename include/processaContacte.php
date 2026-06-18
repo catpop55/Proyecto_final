@@ -1,5 +1,7 @@
 <?php 
     session_start();
+    $apartat = "contacte";
+    $error = "";
 
     $clase_estil = "estil-verd";
     if (isset($_POST['estil'])) {
