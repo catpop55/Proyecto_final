@@ -29,6 +29,11 @@
     //llamamos a la funcion para escribir en el fichero
     registreNavegacio($apartat, $ruta_log);
 
+    // solo el administrador puede ver el panel de administración
+    if ($apartat === 'admin' && !esAdmin()) {
+        $apartat = 'inici';
+    }
+
     $error = "";
     if (isset($_GET['error'])) {
         $error = $_GET['error'];

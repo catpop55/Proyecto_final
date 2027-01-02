@@ -114,6 +114,11 @@
         }
     }
 
+    // Comprova si l'usuari que ha iniciat sessió és l'administrador
+    function esAdmin(): bool {
+        return isset($_SESSION['correu_login']) && strtolower($_SESSION['correu_login']) === 'admin@daw.com';
+    }
+
     function redireccionError(string $ruta): void {
         header("Location: " . $ruta);
         die();

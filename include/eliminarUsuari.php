@@ -7,13 +7,20 @@
     }
     $correu_eliminat = "";
     include "funcions.php";
+    require_once dirname(__FILE__) . "/entity/CredencialsBD.php";
+
+    // solo el administrador puede eliminar usuarios
+    if (!esAdmin()) {
+        redireccionError("../index.php");
+    }
+
     $id = "";
     if (isset($_GET['id'])) {
         $id = $_GET['id'];
     }
 
     try {
-        $conexio = new PDO('mysql:host=localhost;dbname=projectePHPCatalin', 'root', 'root');
+        $conexio = new PDO('mysql:host=' . CredencialsBD::SERVIDOR . ';dbname=' . CredencialsBD::BASEDADES, CredencialsBD::USUARI, CredencialsBD::CONTRASENYA);
         $conexio->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
         $sql = "SELECT * FROM usuari WHERE id = :id";

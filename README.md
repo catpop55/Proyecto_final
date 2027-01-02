@@ -64,7 +64,7 @@ Necesitas PHP 8 y MySQL, por ejemplo con WampServer o XAMPP.
      ('Saola', 'Pseudoryx nghetinhensis', 'Un dels mamífers més rars del món.', 10, 'saola.jpeg');
    ```
 
-3. Pon los datos de tu base de datos en `include/entity/CredencialsBD.php` y en `include/eliminarUsuari.php`, que tiene su propia conexión.
+3. Pon los datos de tu base de datos en `include/entity/CredencialsBD.php`.
 
 4. Abre la carpeta del proyecto en el navegador, por ejemplo <http://localhost/Proyecto_final/>.
 

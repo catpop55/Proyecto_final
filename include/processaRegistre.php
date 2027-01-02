@@ -146,6 +146,20 @@
     }
 
     include "./funcions.php";
+
+    // CONFIRMACIÓ CONTRASEÑA (antes de guardar nada en la base de datos)
+
+    $password2 = "";
+
+    if (isset($_POST['password2'])) {
+        // mismo tratamiento que $password, para poder compararlas
+        $password2 = trim(htmlspecialchars($_POST['password2']));
+    }
+
+    if ($password !== $password2) {
+        redireccionError("../index.php?apartat=registre&error=contrasenya");
+    }
+
     $ruta_fitxer = dirname(__FILE__, 2) . "/log/accionsUsuari.log";
     registreAccionsUsuari("registre", $correu, $ruta_fitxer);
 
@@ -159,18 +173,6 @@
         $mensatge_sql = "Error: Usuari " . $correu . " no s'ha pogut inserir, correu ja existeix!"; 
     } else {
         $mensatge_sql = "Error: Usuari " . $correu . " no s'ha pogut inserir correctament en la base de dades";
-    }
-
-    // CONFIRMACIÓ CONTRASEÑA
-
-    $password2 = "Valor Buit";
-
-    if (isset($_POST['password2'])) {
-        $password2 = $_POST['password2'];
-    }
-
-    if ($password !== $password2) {
-        redireccionError("../index.php?apartat=registre&error=contrasenya");
     }
 
     $error = "";
